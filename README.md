@@ -4,13 +4,10 @@
 
 # AgentOffice
 
-**Your own AI project team, without the overhead of managing one.**
+**Turn an idea into a project, with your own AI team.**
 
-Build your AI team, delegate complex work, manage changing requirements, and turn ideas into
-deliverables through an intuitive visual workspace. A Project Manager agent plans, specialist agents
-do the work, a QA agent reviews it, and *you* stay the client: approving scope, answering questions,
-changing requirements mid-project, and controlling spend. It's local-first and no-code, and it all
-plays out live in a pixel-art office.
+Describe what you're building. AgentOffice helps define the work, assemble specialist AI agents, and
+deliver results you can review, while you stay in charge of every approval and every dollar.
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -19,129 +16,138 @@ plays out live in a pixel-art office.
 ![Phaser](https://img.shields.io/badge/Phaser-3-8A2BE2)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![BYOK](https://img.shields.io/badge/BYOK-Anthropic%20%7C%20OpenAI-black)
-![Tests](https://img.shields.io/badge/tests-89%20backend%20·%2022%20UI%20·%204%20e2e-brightgreen)
+![Tests](https://img.shields.io/badge/tests-89%20backend%20·%2022%20UI%20·%207%20e2e-brightgreen)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<img src="docs/images/office-working.png" width="860" alt="The pixel-art office: Bea is working, Archie has just been assigned a task, and the status board shows the run state and spend" />
+**Status:** a working, local-first application that you run on your own computer. It is **not a
+hosted SaaS**, and it is at an early stage: it works end to end, but has not been validated with
+customers yet. → [Venture overview](docs/VENTURE_OVERVIEW.md) · [10-step walkthrough](docs/PRODUCT_WALKTHROUGH.md)
 
 </div>
 
 ---
 
-## Who it's for
+## The problem
 
-AgentOffice is for people with ambitious projects who need a team, not necessarily people whose job
-title involves managing one:
+People working on substantial projects already use AI, but they coordinate it by hand across
+separate chats and tools:
+- context gets lost between conversations;
+- nobody clearly owns the research, the spec or the testing;
+- outputs arrive unreviewed;
+- when a requirement changes, someone has to work out by hand what is now wrong.
 
-- **Solo founders and entrepreneurs:** validating ideas, researching competitors, writing MVP specs,
-  building prototypes.
-- **University students:** capstones, product-management assignments, research and software projects.
-- **Product managers and business analysts:** requirements, user stories, process analysis,
-  stakeholder changes and deliverable review.
+The result is inconsistent work, difficult review and expensive rework.
 
-They all already use AI. The hard part is coordination:
-- context is spread across separate chats;
-- nobody clearly owns each piece;
-- outputs go unreviewed;
-- every requirement change means working out by hand what is now wrong.
+## What it looks like
 
-AgentOffice gives that work one plan, named owners, reviewed and versioned deliverables, and change
-handling that knows what depends on what.
+<img src="docs/images/walkthrough/walkthrough.gif" width="860" alt="Animated walkthrough: describe an idea, answer the project manager, review the brief and team, approve the plan, enter the office, inspect an agent, answer its question, review deliverables" />
 
-## Why AgentOffice?
-
-Visual agents and multi-model teams aren't unique on their own. What AgentOffice focuses on is
-**managing complex, evolving projects** with clear responsibility, costs, deliverables and changes.
-It translates agent engineering into project language, and the office is the window onto that work,
-not the point of it:
-
-| Engineering concept | In AgentOffice |
-|---|---|
-| Orchestrator | Your **Project Manager**, who plans and delegates |
-| Agent config / system prompt | An **employee profile** and job description |
-| Model selection | Each consultant's **model and cost tier** |
-| Task graph | A **statement of work** you approve or edit |
-| Human-in-the-loop | **Client decisions**: questions, approvals, budget calls |
-| Token usage | **Billable usage**, per agent, task and model |
-| Artifacts | **Versioned deliverables** with QA findings |
-
-And it's honest by design. Nothing in the office animates unless a real backend event happened, costs
-are labelled as estimates, and a QA "pass" is described as an opinion rather than proof.
-
-## What it does
-
-**🧑‍💼 Build a team.** Hire from 8 built-in roles (PM, Business Analyst, Research Analyst, Architect,
-Developer, QA, Technical Writer, Data Analyst) or create your own. Give **each agent its own model**:
-Claude for planning, a cheaper model for drafting, whatever fits the budget. Start from templates for
-product requirements, competitive analysis, software prototypes or business process analysis, or
-describe any goal. A template only presets the team and deliverables; every project runs on the same engine.
-
-**📋 Approve the plan.** The PM turns your brief into a statement of work: tasks, dependencies,
-assignees, acceptance criteria, risks and tool needs. Every task cites the requirement IDs (R-001…) it
-implements. Edit assignments, drop tasks or answer the PM's questions, then approve. Nothing runs before you do.
-
-<img src="docs/images/plan-approval.png" width="760" alt="Statement of work approval: scope, deliverables, acceptance criteria and assumptions" />
-
-**🏢 Watch real work.** Tasks run in parallel where dependencies allow. Agents delegate, hand off, ask
-you questions (you'll see them waiting at the client desk ✋) and review each other's output. Click any
-agent to see its current task, tokens, spend, hand-offs, and the raw conversation in an advanced view.
-
-**🔁 Change your mind mid-project.** This is the part most systems get wrong.
-1. Submit a change.
-2. The PM proposes which requirements it **replaces**.
-3. AgentOffice computes, from task-to-requirement links and artifact lineage, **exactly which work is
-   affected**: completed work, work in progress (reworked after it finishes) and downstream tasks.
-   Everything else is kept. Each affected task shows an **estimated rework cost** (from what it used
-   the first time, at its agent's current model price), totalled against your remaining budget.
-4. You confirm.
-5. A deterministic gate then **blocks delivery of any document still based on a retired requirement**.
-
-<img src="docs/images/change-impact.png" width="760" alt="Change impact card: the PM pre-selects R-009 as replaced by the new email-or-phone rule" />
-
-**✅ Get reviewed deliverables.** QA checks every deliverable against the acceptance criteria and sends
-targeted rework, in bounded cycles. Deliverables are versioned, with lineage showing which requirements
-each version implements and which inputs it came from. Export Markdown, DOCX, JSON, CSV or a ZIP with
-a manifest.
-
-**💸 Stay in control of spend.**
-- **Budgets per project, agent and task**, checked *before* every call.
-- **No early stops:** when the budget is tight, a call's output allowance is reduced to what you can
-  afford instead of stopping the run.
-- **Full breakdowns** of tokens and estimated cost per agent, task and model.
+<sub>Recorded from the real application by an automated test. Model replies in this recording come
+from AgentOffice's scripted test provider (deterministic, **not AI**), so the walkthrough is free and
+reproducible. With your own API key the same screens show real AI work. Real-model results are
+reported separately [below](#evidence-so-far).</sub>
 
 <p>
-<img src="docs/images/deliverables.png" width="49%" alt="Deliverables with versions, export formats and QA findings" />
-<img src="docs/images/costs.png" width="49%" alt="Costs by agent, model and task" />
+<img src="docs/images/walkthrough/06-office.png" width="49%" alt="The pixel-art office: Archie waits at the client desk with a question; Dev is labelled 'waiting: Archie'" />
+<img src="docs/images/walkthrough/07-agent.png" width="49%" alt="An agent's panel: what Dev is doing now, what he is waiting for, latest output, model and a Message button" />
 </p>
 
-## Does it actually work?
+## How it works
 
-AgentOffice was tested end-to-end by an autonomous QA run that drove the real UI with Playwright and
-**real OpenAI models**, including a requirement change mid-project. All evidence (every artifact
-version, event log, usage record and screenshot) is committed in [`docs/`](docs):
+1. **Describe your idea.** Write a sentence or two, optionally attaching files. Your AI project
+   manager asks only the questions that change the project, and drafts an editable brief in which
+   every line is labelled *from you* or *AI proposal*.
+2. **Review your team and plan.** AgentOffice proposes the smallest team of specialist agents (for
+   example an architect, a developer and a QA reviewer), each with a model, a responsibility and
+   permissions, plus a work plan. You customize anything and set a budget. **Nothing runs until
+   you click Approve & Start Project.**
+3. **Manage the work.** In the project's office you can:
+   - see who is working, who is waiting on a teammate and who needs you;
+   - click any agent to inspect its work;
+   - message the team or one agent;
+   - answer questions;
+   - change requirements mid-project, with rework limited to what is affected.
+4. **Receive reviewed deliverables.** A QA agent checks the work against acceptance criteria and
+   sends it back for targeted rework. You get versioned deliverables, a delivery summary and a ZIP
+   export, then accept or request a revision.
 
-- **[Acceptance report](docs/AGENTOFFICE_E2E_ACCEPTANCE_REPORT.md):** a full client journey, five defects
-  found and fixed, re-verified live.
-- **[Change management and multi-agent vs single-agent study](docs/CHANGE_MANAGEMENT_VALIDATION.md):**
-  identical brief, identical change, same model, blind AI-evaluated.
+→ The full tour with screenshots is in **[docs/PRODUCT_WALKTHROUGH.md](docs/PRODUCT_WALKTHROUGH.md)**.
 
-| Same brief + mid-project change, gpt-5.4 | Single agent | Multi-agent team |
+## Why it's different (a hypothesis we're testing)
+
+Visual agents and multi-model teams are **not unique**; other products offer them. AgentOffice
+focuses on **managing a project that changes**, which a single chat assistant or an agent
+visualization doesn't do on its own:
+
+| | A generic AI assistant | AgentOffice |
 |---|---|---|
-| Blind rubric score (AI evaluator, blinded) | 19 / 35 | **29 / 35** |
-| Deterministic deliverable checks | 14 / 16 | **16 / 16** |
-| Real defects found and fixed by its own QA | 0 (no QA) | **3** |
-| Estimated cost | **$0.14** | $0.51 |
-| Execution time | **69 s** | 187 s |
+| **Who does what** | One conversation does everything | Named agents own tasks; you see who waits on whom |
+| **Your control** | Prompt and hope | You approve the brief, team and plan; changes and approvals are never taken from a chat message |
+| **When requirements change** | Re-explain and redo | It works out which work is affected, estimates the rework cost, and blocks delivery of anything still based on the old rule |
+| **Quality** | Unreviewed output | Independent QA findings, versioned deliverables, requirement traceability |
+| **Cost** | Discovered on the bill | A budget checked before every AI call; per-agent and per-task costs |
+| **Experience** | A text box | An approachable office that non-engineers can read at a glance |
 
-These are honest numbers: on this task, the team produced clearly better, more testable documents,
-for about 3.6× the cost. AgentOffice lets you pick that trade-off per project.
+Whether the office is actually more usable than a plain dashboard has not been tested with users
+yet.
 
-## Quick start
+## Who it's for (segments under validation)
+
+- **Solo founders and independent builders:** MVP specs, competitor research, prototypes.
+- **University students:** capstones, product and research assignments.
+- **Product managers and business analysts:** requirements, user stories, stakeholder changes and
+  review.
+
+These are hypotheses. Customer discovery is the next step (see the
+[venture overview](docs/VENTURE_OVERVIEW.md) and the [product strategy](docs/PRODUCT_STRATEGY.md)).
+
+## Evidence so far
+
+**Real AI models (OpenAI gpt-5.4 and gpt-5.4-mini).** Small samples, with every artifact and usage
+record committed under [`docs/`](docs):
+
+- **[End-to-end acceptance test](docs/AGENTOFFICE_E2E_ACCEPTANCE_REPORT.md).** A full client journey
+  driven through the UI, with a mid-project requirement change. Targeted rework cost about 14–20% of
+  redoing the run. 5 defects were found and fixed. Est. $0.46.
+- **[Single agent vs team](docs/CHANGE_MANAGEMENT_VALIDATION.md).** Same brief, same change, same
+  model, on one task:
+
+  | Single agent vs team, gpt-5.4, one task | Single agent | Team |
+  |---|---|---|
+  | Blind rubric score (AI evaluator, blinded) | 19 / 35 | **29 / 35** |
+  | Deterministic deliverable checks | 14 / 16 | **16 / 16** |
+  | Real defects caught by its own QA | 0 (no QA) | **3** |
+  | Estimated cost | **$0.14** | $0.51 |
+  | Execution time | **69 s** | 187 s |
+
+  On this task the team produced better, more testable documents for about 3.6× the cost.
+  AgentOffice lets you choose that trade-off.
+- **[Redesigned journey smoke test](docs/UX_JOURNEY_REDESIGN.md#7-test-results-2026-11-25).** The
+  real PM asked 3 relevant questions, recorded labelled assumptions, and recommended a 4-agent
+  team. It treated "target families instead" as a requirement change to confirm rather than apply.
+  Est. $0.06.
+
+<img src="docs/images/change-impact.png" width="760" alt="Change impact card from a real OpenAI run (earlier UI version): the PM proposes that the change replaces requirement R-009" />
+
+<sub>Change-impact card from the real acceptance run (an earlier version of the UI).</sub>
+
+**Automated tests (scripted, non-AI provider):**
+- 88 backend tests, run against real PostgreSQL and the Docker sandbox;
+- 22 UI unit tests;
+- 7 Playwright browser tests, including the full first-time-user journey at desktop and phone sizes.
+
+**Not yet done:**
+- no usability study with real users;
+- no live test with Anthropic models;
+- no hosted deployment.
+
+## Getting started
 
 **You need:** macOS or Linux, [Docker Desktop](https://www.docker.com/products/docker-desktop/),
 Python 3.11+, Node 18+, and an **API key** from the
 [Anthropic Console](https://console.anthropic.com/) and/or the [OpenAI platform](https://platform.openai.com/).
-A Claude Pro or ChatGPT Plus subscription does not include API credits.
+A Claude Pro or ChatGPT Plus subscription does not include API credits. AI usage is billed to your
+own key, and AgentOffice enforces the project budget you set.
 
 ```bash
 git clone https://github.com/niloyfaiyaz/AgentOffice.git
@@ -150,19 +156,11 @@ cd AgentOffice
 ```
 
 The first start installs everything, starts PostgreSQL in Docker, builds the code sandbox and the UI,
-then opens **http://127.0.0.1:8765** with a one-time sign-in link. Then:
+then opens **http://127.0.0.1:8765** with a one-time sign-in link.
 
-1. **Settings:** paste your API key. It's stored in your OS keychain, never in the database or the browser.
-2. **New project:** describe what you want in your own words, optionally with files or a template.
-3. **Clarify:** your Project Manager asks only the questions that matter and drafts an editable brief.
-   Every item is labelled *from you* or *AI proposal*.
-4. **Team:** accept the recommended team, which is the smallest that covers the brief, or customize
-   models, instructions, tools and limits.
-5. **Review & approve:** requirements, team, plan, permissions and budget on one screen, then
-   **Approve & Start Project**.
-6. **Work in the project's office:** see what each agent is doing and who is waiting on whom,
-   message the team or one agent, and answer questions. Your Inbox collects every decision across
-   projects.
+1. Open **Settings** and paste your API key. It's stored in your OS keychain, never in the database
+   or the browser.
+2. Click **+ New project** and describe your idea.
 
 ```bash
 ./agentoffice open        # sign this browser in again (e.g. after clearing cookies)
@@ -172,27 +170,7 @@ then opens **http://127.0.0.1:8765** with a one-time sign-in link. Then:
 ./agentoffice cleanup-test-data   # dry run: find synthetic test projects (--mark hides, --delete --yes removes)
 ```
 
-## Privacy and security
-
-- **Local-first.** Projects, files and history live on your machine (PostgreSQL in Docker, files under `data/`).
-- **BYOK.** Your keys go to your OS keychain (encrypted-file fallback). Prompts go only to the providers
-  *you* configure. No telemetry.
-- **Locked local API.** The app binds to `127.0.0.1` and every API request needs a random
-  per-install token, so other programs and users on your computer can't spend your API credits.
-  The launcher signs your browser in with an HttpOnly, same-site-only cookie. Host-header checks
-  block DNS rebinding, and a required header on writes blocks cross-site requests.
-- **Private database.** PostgreSQL listens on `127.0.0.1` only, with a random per-install password
-  kept in the git-ignored `.env`.
-- **Sandboxed code.** Agent-written code runs in throwaway Docker containers: no network, read-only
-  root, non-root user, CPU, memory and time limits. Each run needs your authorization.
-- **Untrusted inputs.** Uploaded documents are treated as data, wrapped so agents can't be steered by
-  instructions inside them.
-- **Server-side permissions.** Tool permissions are enforced on the server, so an agent can't grant
-  itself new powers.
-- **Supply chain.** Docker images are pinned by digest, dependencies are audited, and Dependabot
-  proposes updates. See [SECURITY.md](SECURITY.md) to report a vulnerability.
-
-## How it works
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -204,58 +182,73 @@ flowchart LR
   T --> S["Docker sandbox"]
 ```
 
-- **One state, one engine, one event stream.** The LangGraph run graph and the task table in Postgres
-  drive execution. Every state change is an event; the office and the timeline render those events.
-- **Durable.** A leased worker survives restarts. Every agent conversation is checkpointed, so tasks
-  pause, wait for you and resume without losing tool calls.
-- **Traceable.** Requirements are versioned items. Tasks link to the requirements they implement,
-  and each artifact version records its requirements and exact inputs, which powers change impact
-  and the stale-delivery gate.
+- **One state, one engine, one event stream.** The LangGraph run graph and the task table in
+  Postgres drive execution. Every state change is an event, and the office renders only those
+  events. Nothing animates for show.
+- **Durable.** A leased worker survives restarts. Agent conversations are checkpointed, so tasks
+  pause, wait for you and resume.
+- **Traceable.** Requirements are versioned items (R-001…). Tasks link to the requirements they
+  implement, and each deliverable version records its requirements and inputs. This powers change
+  impact and the stale-delivery gate.
+- **Controlled spend.** Budgets per project, agent and task are checked before every call. When the
+  budget is tight, a call's output is capped rather than the work stopping.
 
-More detail: [Product strategy](docs/PRODUCT_STRATEGY.md) · [UX journey](docs/UX_JOURNEY_REDESIGN.md) · [Architecture](docs/ARCHITECTURE.md) ·
-[Engineering report](docs/ENGINEERING_REPORT.md) ·
-[Open-source assessment](docs/OPEN_SOURCE_FOUNDATION_ASSESSMENT.md).
+**Tech stack:**
+- **Backend:** Python, FastAPI, Pydantic, LangGraph (+ Postgres checkpointer), SQLAlchemy and
+  Alembic, the official `anthropic` and `openai` SDKs, keyring and cryptography.
+- **Frontend:** React, TypeScript, Vite, Tailwind, Phaser 3 (original procedural pixel art),
+  TanStack Query, Radix Dialog and Popover, cmdk.
+- **Testing:** pytest, Vitest with React Testing Library, Playwright.
 
-## Tech stack
+More detail:
+- [Architecture](docs/ARCHITECTURE.md)
+- [UX journey](docs/UX_JOURNEY_REDESIGN.md)
+- [Engineering report](docs/ENGINEERING_REPORT.md)
+- [Open-source assessments](docs/OPEN_SOURCE_FOUNDATION_ASSESSMENT.md) and the
+  [UX foundations assessment](docs/UX_OPEN_SOURCE_FOUNDATIONS.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-**Backend:** Python, FastAPI, Pydantic, LangGraph (+ Postgres checkpointer), SQLAlchemy and Alembic,
-the official `anthropic` and `openai` SDKs, keyring and cryptography.
-**Frontend:** React, TypeScript, Vite, Tailwind, Phaser 3 (original procedural pixel art), TanStack Query.
-**Testing:** pytest (against real Postgres and Docker), Vitest with React Testing Library, Playwright.
+## Privacy and security
 
-## Status and roadmap
+- **Local-first.** Projects, files and history live on your machine (PostgreSQL in Docker, files
+  under `data/`). There is no telemetry.
+- **BYOK.** Keys go to your OS keychain, with an encrypted-file fallback. Prompts go only to the
+  providers *you* configure.
+- **Locked local API.** The app binds to `127.0.0.1`, and every request needs a random per-install
+  token. The launcher signs your browser in with an HttpOnly, same-site cookie. Host-header checks
+  block DNS rebinding, and a required header blocks cross-site writes.
+- **Private database.** PostgreSQL listens on `127.0.0.1` only, with a random per-install password in
+  the git-ignored `.env`.
+- **Sandboxed code.** Agent-written code runs in throwaway Docker containers with no network, a
+  read-only root, a non-root user and resource limits. Each run needs your authorization.
+- **Untrusted inputs and server-side permissions.** Uploaded documents are wrapped as data, and an
+  agent can't grant itself new tools.
+- **Supply chain.** Images are pinned by digest and dependencies are audited. See
+  [SECURITY.md](SECURITY.md).
 
-AgentOffice is a working v1, verified end-to-end with OpenAI. The full picture, including what is
-implemented, partial and planned for each audience, is in the
-**[product strategy](docs/PRODUCT_STRATEGY.md)**.
+These controls are designed for a single user on their own computer. They have not been
+independently audited.
 
-**Implemented:**
-- a conversational project start: clarify, prefilled editable brief, recommended team, one
-  integrated approval ([UX redesign](docs/UX_JOURNEY_REDESIGN.md));
-- a project-centred workspace with a project switcher, team and agent messaging, and a global inbox;
-- the visual office and task board;
-- configurable teams with per-agent models and permissions;
-- change-aware rework with a stale-delivery gate;
-- versioned, traceable, QA-reviewed deliverables;
-- an estimated rework cost on every requirement change;
-- enforced budgets and cost breakdowns.
+## Known limitations
 
-**Planned:**
-- [ ] An estimated plan cost before approval
-- [ ] Academic assistance levels (brainstorm, critique, guided learning, permitted implementation)
-      with an exportable AI-use record
-- [ ] More starting points: validate a startup idea, MVP specification, capstone plan, rubric review
-- [ ] Live verification with Anthropic models (the adapter is contract-tested only)
-- [ ] Tighter requirement linking by the PM (broad links limit how much work a change can preserve)
-- [ ] Section-level lineage (today a change reworks a whole document)
-- [ ] A built-in self-review step for single-agent teams
-- [ ] Web research beyond Anthropic's built-in search (under evaluation)
+- **Verification:** only OpenAI is verified live; the Anthropic adapter is contract-tested only.
+- **Requirement links:** the PM links tasks to requirements too broadly, which limits how much work
+  a change can preserve. Lineage is per document, not per section.
+- **Cost estimates:** a plan estimate appears only after 3 completed tasks per model in your own
+  history.
+- **Responsiveness:** replies are not streamed, so project-manager replies take a few seconds.
+- **Web research:** only through Anthropic's built-in search.
+- **Usability:** the onboarding is unvalidated with real users.
 
-Issues and pull requests are welcome. Please run `./agentoffice test` before submitting.
+The roadmap is in the [product strategy](docs/PRODUCT_STRATEGY.md#9-gaps-requiring-future-work).
 
-## License
+## Contributing
 
-[MIT](LICENSE). You're free to use, modify and distribute it, including commercially.
+Interested in joining as a founding teammate? Start with the
+**[venture overview](docs/VENTURE_OVERVIEW.md)**.
+
+Issues and pull requests are welcome. Run `./agentoffice test` (and
+`cd frontend && npx playwright test`) before submitting.
 
 ## Configuration
 
@@ -270,10 +263,11 @@ Issues and pull requests are welcome. Please run `./agentoffice test` before sub
 | `AGENTOFFICE_CREDENTIAL_PASSPHRASE` | — | Unlock secret for the encrypted-file fallback |
 | `AGENTOFFICE_ENABLE_TEST_PROVIDER` | off | Scripted, **non-AI** provider used by automated tests |
 
----
+## License
+
+[MIT](LICENSE). You're free to use, modify and distribute it, including commercially.
 
 <div align="center">
-<img src="docs/images/office-done.png" width="640" alt="The office after delivery: every agent shows a completed check mark" />
 <br/>
 <sub>Built with Claude Code. Every pixel is original procedural art, with no third-party sprites.</sub>
 </div>
