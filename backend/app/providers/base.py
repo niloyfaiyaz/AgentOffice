@@ -82,7 +82,7 @@ class ProviderError(Exception):
 
     def user_message(self) -> str:
         labels = {
-            "auth": "The provider rejected the API key.",
+            "auth": "The provider rejected the API key. Update it in Settings.",
             "permission": "The API key is not permitted to use this model or feature.",
             "rate_limit": "The provider rate-limited the request.",
             "overloaded": "The provider is temporarily overloaded.",

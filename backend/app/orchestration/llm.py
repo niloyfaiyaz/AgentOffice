@@ -7,7 +7,7 @@ import json
 from dataclasses import dataclass
 from typing import Any, Optional, Union
 
-from sqlalchemy import update
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from .. import events, pricing, services
@@ -67,6 +67,8 @@ async def call_model(
                 events.emit(db, project.id, "provider_error", f"{agent.display_name}: {e.user_message()}",
                             run_id=run.id if run else None, agent_id=agent.id, task_id=task.id if task else None,
                             data={"kind": e.kind, "status": e.status, "attempt": attempt, "retryable": e.retryable})
+                if e.kind == "auth" and not provider.is_test_provider:
+                    _mark_key_invalid(db, agent.provider, e)
                 db.commit()
                 if not e.retryable or attempt == MAX_ATTEMPTS:
                     raise
@@ -100,3 +102,14 @@ async def call_model(
                       "purpose": purpose, "stop_reason": result.stop_reason})
     db.commit()
     return result
+
+
+def _mark_key_invalid(db: Session, provider_name: str, err: ProviderError) -> None:
+    """A rejected key (expired, revoked) is shown as invalid in Settings immediately, instead of
+    staying "valid" until the client happens to press Test."""
+    from ..models import ProviderCredentialReference
+
+    ref = db.scalar(select(ProviderCredentialReference).where(ProviderCredentialReference.provider == provider_name))
+    if ref is not None:
+        ref.status = "invalid"
+        ref.last_error = err.user_message()[:500]

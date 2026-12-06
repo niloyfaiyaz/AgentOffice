@@ -313,6 +313,33 @@ async def test_provider_error_targeted_retry_then_failure_decision(client, fake)
     assert run_status(run["id"]) == "completed"
 
 
+async def test_rejected_key_is_marked_invalid_in_settings(client, fake):
+    """MOCKED-PROVIDER behaving as a real provider: an expired/revoked key rejected during real
+    work is shown as invalid immediately (it used to stay 'valid' until the client pressed Test)."""
+    from app.models import ProviderCredentialReference
+    from app.security import credentials
+
+    def w(ctx):
+        return ProviderError("auth", "Your API key has expired.")
+
+    fake(planner_then([T("A", "Bea")], w), test_provider=False)
+    registry.set_override("anthropic", registry._overrides["scripted-test"])
+    credentials.save_secret("anthropic", "sk-ant-test-0000000000")
+    with SessionLocal() as db:
+        db.add(ProviderCredentialReference(provider="anthropic", storage_backend="memory", status="valid"))
+        db.commit()
+    try:
+        proj = make_project(client, roles=("project_manager", "business_analyst"), provider="anthropic",
+                            model="claude-haiku-5-5")
+        run = await start_and_approve(client, proj["id"])
+        await drive(run["id"])
+    finally:
+        registry.set_override("anthropic", None)
+    prov = {p["provider"]: p for p in client.get("/api/providers").json()}
+    assert prov["anthropic"]["status"] == "invalid"
+    assert "Update it in Settings" in prov["anthropic"]["last_error"]
+
+
 async def test_transient_errors_are_retried(client, fake, monkeypatch):
     import app.orchestration.llm as llm
 
