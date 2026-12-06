@@ -74,17 +74,17 @@ export function RunControls({ s }: { s: ProjectState }) {
           {run?.status === "pausing" && "Pausing: agents stop at their next safe point."}
           {run?.status === "paused" && "Paused. Nothing is running."}
           {run?.status === "blocked" && <span className="text-warn">{run.blocked_reason || "Blocked."}</span>}
-          {run?.status === "completed" && "This run is complete. Review and accept the deliverables, or request a revision."}
-          {run?.status === "failed" && <span className="text-bad">Run failed: {run.error}</span>}
-          {run?.status === "cancelled" && "This run was cancelled."}
-          {run && <span className="ml-2 text-xs text-muted">{run.model_calls} model calls{run.worker_active ? " · worker active" : ""}</span>}
+          {run?.status === "completed" && "The team has finished this round of work. Review and accept the deliverables, or request a revision."}
+          {run?.status === "failed" && <span className="text-bad">The work stopped with an error: {run.error}</span>}
+          {run?.status === "cancelled" && "This round of work was stopped."}
+          {run && <span className="ml-2 text-xs text-muted">{run.model_calls} AI calls so far</span>}
         </div>
         <div className="flex flex-wrap gap-2">
           {!active && <Button variant="primary" disabled={!hasPm || start.isPending || s.project.archived} onClick={() => start.mutate()}>
-            {run ? "Start a new run" : "Ask the PM for a plan"}</Button>}
+            {run ? "Start another round of work" : "Ask the PM for a plan"}</Button>}
           {active && ["running", "planning", "blocked"].includes(run!.status) && <Button onClick={() => control.mutate("pause")}>Pause</Button>}
           {active && ["paused", "pausing"].includes(run!.status) && <Button variant="primary" onClick={() => control.mutate("resume")}>Resume</Button>}
-          {active && <Button variant="danger" onClick={() => control.mutate("cancel")}>Cancel run</Button>}
+          {active && <Button variant="danger" onClick={() => control.mutate("cancel")}>Stop the work</Button>}
           {!active && <Button variant="ghost" onClick={() => archive.mutate()}>{s.project.archived ? "Unarchive" : "Archive"}</Button>}
           {!active && <Button variant="ghost" onClick={() => setConfirmDelete(true)}>Delete…</Button>}
         </div>
@@ -119,7 +119,7 @@ function Overview({ s }: { s: ProjectState }) {
         )}
       </Card>
       <div className="min-w-0 space-y-4 lg:col-span-3">
-        <Card title="Run history">
+        <Card title="Rounds of work">
           {s.runs.length === 0 ? <p className="text-sm text-muted">No runs yet.</p> : (
             <ul className="text-sm">{s.runs.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center gap-2 py-1">
@@ -230,7 +230,7 @@ function Chat({ s }: { s: ProjectState }) {
             <div className="text-xs text-muted">{m.sender === "user" ? "You" : pm?.display_name ?? "PM"} · {m.intent.replace("_", " ")} · {fmtTime(m.created_at)}</div>
             <div className="whitespace-pre-wrap">{m.content}</div>
           </li>
-        )) : <li className="text-muted">Ask a question, change a requirement, give feedback on a task, or stop the run.</li>}
+        )) : <li className="text-muted">Ask a question, change a requirement, give feedback on a task, or stop the work.</li>}
       </ol>
       <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); send.mutate(); }}>
         <div className="flex flex-wrap gap-2">
@@ -239,7 +239,7 @@ function Chat({ s }: { s: ProjectState }) {
             <option value="requirement_change">Requirement change</option>
             <option value="task_feedback">Feedback on a task</option>
             <option value="scope_change">Scope change</option>
-            <option value="cancel">Cancel the run</option>
+            <option value="cancel">Stop the work</option>
           </select>
           {intent === "task_feedback" && (
             <select aria-label="Task" className={`${inputCls} w-auto`} value={taskId} onChange={(e) => setTaskId(e.target.value)}>
@@ -282,7 +282,7 @@ export function BudgetForm({ pid, budget }: { pid: string; budget: Budget }) {
         {num("budget_usd", "Project budget (USD)", "Blank = no budget")}
         {num("approval_threshold_usd", "Ask me before spend passes (USD)")}
         {num("warning_threshold_pct", "Warn at % of budget")}
-        {num("max_model_calls_per_run", "Max model calls per run")}
+        {num("max_model_calls_per_run", "Max AI calls per round of work")}
         {num("max_concurrency", "Agents working in parallel")}
         {num("max_delegation_depth", "Max delegation depth")}
         {num("max_review_iterations", "Max QA rework cycles")}

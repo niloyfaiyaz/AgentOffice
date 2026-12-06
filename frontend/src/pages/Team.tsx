@@ -43,7 +43,7 @@ function DefinitionForm({ d, onDone }: { d: AgentDefinition | null; onDone: () =
         <Field label="Effort"><select className={inputCls} value={f.effort} onChange={(e) => setF({ ...f, effort: e.target.value })}>
           {["low", "medium", "high", "xhigh", "max"].map((x) => <option key={x}>{x}</option>)}</select></Field>
       </div>
-      <fieldset><legend className="mb-1 text-sm font-medium">Authorized responsibilities</legend>
+      <fieldset><legend className="mb-1 text-sm font-medium">Permissions (what this agent may do)</legend>
         <div className="grid gap-1 sm:grid-cols-2">{Object.entries(boot.data?.tool_permissions ?? {}).map(([k, v]) => (
           <label key={k} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={f.tools.includes(k)}
             onChange={(e) => setF({ ...f, tools: e.target.checked ? [...f.tools, k] : f.tools.filter((t) => t !== k) })} />{v.label}</label>
@@ -79,7 +79,7 @@ export function TeamPage() {
                   <Badge title="Heuristic price tier from configured prices, not a benchmark">{d.cost_tier}</Badge></div>
                 <div className="text-muted">{d.role}</div>
                 <p className="mt-1 line-clamp-3 text-xs text-muted">{d.description}</p>
-                <p className="mt-1 text-xs text-muted">{d.provider}/{d.model_id} · {d.tools.length} responsibilities</p>
+                <p className="mt-1 text-xs text-muted">{d.provider}/{d.model_id} · {d.tools.length} permissions</p>
                 <div className="mt-2 flex gap-2"><Button onClick={() => setEdit(d)}>Edit</Button>{!d.is_builtin && <Button variant="ghost" onClick={() => archive.mutate(d.id)}>Archive</Button>}</div>
               </div>
             </li>

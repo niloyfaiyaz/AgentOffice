@@ -97,3 +97,15 @@ export function lastProject(): string | null {
     return null;
   }
 }
+
+const PROVIDER_LABEL: Record<string, string> = { openai: "OpenAI", anthropic: "Anthropic", "scripted-test": "test provider, not AI" };
+
+/** "GPT-5.4 mini (OpenAI)" instead of "openai/gpt-5.4-mini". */
+export function useModelLabel() {
+  const b = useBootstrap();
+  return (provider: string | null, model: string | null) => {
+    if (!provider || !model) return "No model assigned";
+    const m = b.data?.models.find((x) => x.provider === provider && x.model_id === model);
+    return `${m?.display_name ?? model} (${PROVIDER_LABEL[provider] ?? provider})`;
+  };
+}

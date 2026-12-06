@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type Phaser from "phaser";
-import { type AgentEvent, type ProjectState } from "../api";
+import { STATUS_LABEL, type AgentEvent, type ProjectState } from "../api";
 import { AgentPanel } from "../components/AgentPanel";
 import { useProjectStream, useReducedMotion } from "../hooks";
 import { initialState, reduce, step, type OfficeState } from "../office/model";
@@ -13,7 +13,7 @@ function boardLines(s: ProjectState | undefined): string[] {
   const count = (st: string[]) => s.tasks.filter((t) => st.includes(t.status)).length;
   return [
     `${s.project.name.slice(0, 30)}`,
-    run ? `Run ${run.run_number}: ${run.status.replace("_", " ")}` : "No run yet",
+    run ? `Status: ${run.status === "blocked" && s.pending_approvals.length ? "waiting for you" : (STATUS_LABEL[run.status] ?? run.status).toLowerCase()}` : "Not started",
     `Tasks  done ${count(["completed", "skipped"])}/${s.tasks.length}  active ${count(["running"])}`,
     `Waiting on you: ${s.pending_approvals.length}`,
     `Est. spend $${s.estimated_spend_usd.toFixed(4)}`,

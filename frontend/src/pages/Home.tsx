@@ -33,7 +33,7 @@ export function HomePage() {
         </div>
         <Link to="/new" className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accentInk hover:brightness-110">+ New project</Link>
       </div>
-      {!real.length && (
+      {boot.data && !real.length && (
         <div role="status" className="rounded-lg border border-warn/40 bg-warn/10 p-3 text-sm">
           No AI provider connected. You can set projects up now; to run real agents, <Link to="/settings" className="font-medium text-accent underline">connect Anthropic or OpenAI in Settings</Link>.
           {boot.data?.test_provider_enabled && " A scripted test provider is enabled for automated tests; it is not AI."}

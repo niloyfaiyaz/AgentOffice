@@ -127,9 +127,9 @@ export function nextAction(s: ProjectState): { text: string; to?: string } {
   if (pend.length) return { text: `Make the decision${pend.length > 1 ? "s" : ""} below (${pend.map((a) => a.title).join("; ")}).` };
   const run = s.current_run;
   if (run?.status === "paused") return { text: "The project is paused. Resume it on the Work plan tab when ready.", to: `/p/${pid}/plan` };
-  if (run?.status === "failed") return { text: `The run failed (${run.error}). Retry or start a new run from the Work plan tab.`, to: `/p/${pid}/plan` };
+  if (run?.status === "failed") return { text: `The work stopped with an error (${run.error}). Retry or start another round from the Work plan tab.`, to: `/p/${pid}/plan` };
   if (run?.status === "completed") return { text: "Download the export, or request a revision if anything should change.", to: `/p/${pid}/deliverables` };
-  if (run?.status === "cancelled") return { text: "This run was cancelled. Start a new run from the Work plan tab if needed.", to: `/p/${pid}/plan` };
+  if (run?.status === "cancelled") return { text: "This round of work was stopped. Start another from the Work plan tab if needed.", to: `/p/${pid}/plan` };
   return { text: "Nothing needs you right now. The team is working; you'll find questions here and in your Inbox." };
 }
 
@@ -195,7 +195,7 @@ function Handover({ s }: { s: ProjectState }) {
           </div>
           <div><h3 className="font-medium">Requirements coverage</h3>
             <p>{reqs.filter((r) => r.ref && covered.has(r.ref)).length} of {reqs.length} requirement items are linked to completed work.</p>
-            {reqs.some((r) => r.ref && !covered.has(r.ref)) && <p className="text-xs text-muted">Not linked: {reqs.filter((r) => r.ref && !covered.has(r.ref)).map((r) => r.ref).join(", ")}
+            {reqs.some((r) => r.ref && !covered.has(r.ref)) && <p className="text-xs text-muted">Not linked: {reqs.filter((r) => r.ref && !covered.has(r.ref)).map((r) => r.ref).join(", ")}{" "}
               (links show which work cites a requirement; they are not proof it is met).</p>}
           </div>
         </div>

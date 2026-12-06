@@ -8,7 +8,7 @@ import {
 import { SowEditor } from "../components/ApprovalCard";
 import { Composer } from "../components/Composer";
 import { TeamEditor } from "../components/TeamEditor";
-import { useBootstrap, useProjectState } from "../hooks";
+import { useBootstrap, useModelLabel, useProjectState } from "../hooks";
 import { AvatarIcon, Badge, Button, Card, ErrorText, Field, inputCls } from "../ui";
 
 const LIST_LABEL: Record<BriefList, string> = {
@@ -348,6 +348,7 @@ function ReviewStep({ pid, d, s, onStarted, onBack }: { pid: string; d: Discover
   }, [missing, s, budget]);
   const reqs = s.requirements.filter((r) => r.status === "active");
   const assumptions = d.brief.assumptions;
+  const modelLabel = useModelLabel();
   return (
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-3">
@@ -359,7 +360,7 @@ function ReviewStep({ pid, d, s, onStarted, onBack }: { pid: string; d: Discover
           <ul className="space-y-1.5 text-sm">{s.agents.map((a) => (
             <li key={a.id} className="flex items-center gap-2"><AvatarIcon avatar={a.avatar} size={1} />
               <span className="min-w-0"><span className="font-medium">{a.display_name}</span> <span className="text-muted">{a.role}</span>
-                <span className="block text-xs text-muted">{a.provider}/{a.model_id}{a.provider && !ready.has(a.provider) && <span className="text-warn"> — not connected</span>}</span></span>
+                <span className="block text-xs text-muted">{modelLabel(a.provider, a.model_id)}{a.provider && !ready.has(a.provider) && <span className="text-warn"> — provider not connected</span>}</span></span>
             </li>))}</ul>
         </Card>
         <Card title="Budget & estimate">

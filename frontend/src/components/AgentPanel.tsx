@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api, money, type Agent, type AgentEvent, type Approval, type Artifact, type ProjectState, type Task } from "../api";
+import { useModelLabel } from "../hooks";
 import { situation } from "../office/situation";
 import { AvatarIcon, Badge, Button, StatusBadge, fmtTime } from "../ui";
 
@@ -20,6 +21,7 @@ interface Exec { id: string; attempt: number; provider: string; model_id: string
  * contains only the recorded conversation (prompts, tool calls and results) for inspection. */
 export function AgentPanel({ pid, agentId, s, onClose }: { pid: string; agentId: string; s: ProjectState; onClose: () => void }) {
   const [advanced, setAdvanced] = useState(false);
+  const modelLabel = useModelLabel();
   const q = useQuery({ queryKey: ["agentDetail", pid, agentId], queryFn: () => api.get<Detail>(`/projects/${pid}/agents/${agentId}/detail`) });
   const d = q.data;
   const taskId = d?.focus_task?.id ?? d?.tasks[0]?.id;
@@ -94,7 +96,7 @@ export function AgentPanel({ pid, agentId, s, onClose }: { pid: string; agentId:
       )}
 
       <dl className="grid grid-cols-2 gap-2 rounded-md bg-panel2 p-2 text-xs">
-        <div><dt className="text-muted">Model</dt><dd>{a.provider}/{a.model_id}</dd></div>
+        <div><dt className="text-muted">AI model</dt><dd>{modelLabel(a.provider, a.model_id)}</dd></div>
         <div><dt className="text-muted">Est. spend</dt><dd>{money(d?.usage.estimated_spend_usd)}{a.spend_limit_usd !== null && ` / ${money(a.spend_limit_usd)} limit`}</dd></div>
         <div><dt className="text-muted">Model calls</dt><dd>{d?.usage.calls ?? "—"}</dd></div>
         <div><dt className="text-muted">Tokens in / out</dt><dd>{d ? `${d.usage.input_tokens.toLocaleString()} / ${d.usage.output_tokens.toLocaleString()}` : "—"}</dd></div>

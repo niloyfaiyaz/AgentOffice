@@ -78,7 +78,7 @@ function AgentForm({ pid, agent, onDone }: { pid: string; agent: Agent; onDone: 
         <textarea className={`${inputCls} h-28`} value={f.instructions} onChange={(e) => setF({ ...f, instructions: e.target.value })} />
       </Field>
       <fieldset>
-        <legend className="mb-1 text-sm font-medium">Authorized responsibilities</legend>
+        <legend className="mb-1 text-sm font-medium">Permissions (what this agent may do)</legend>
         <div className="grid gap-1 sm:grid-cols-2">
           {Object.entries(perms).map(([k, v]) => (
             <label key={k} className="flex items-center gap-2 text-sm">
@@ -124,9 +124,9 @@ export function TeamEditor({ pid, agents, locked, hideSuggestions }: { pid: stri
     <div className="space-y-4">
       <Card title={`Hired team (${agents.length})`} actions={!locked && <Button onClick={() => setShowLibrary(true)}>+ Hire from library</Button>}>
         {agents.length === 0 ? <p className="text-sm text-muted">No one hired yet. Start with the recommendations below.</p> : (
-          <ul className="grid gap-3 md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {agents.map((a) => (
-              <li key={a.id} className="flex gap-3 rounded-md border border-line bg-bg p-3">
+              <li key={a.id} className="flex min-w-0 gap-3 rounded-md border border-line bg-bg p-3">
                 <AvatarIcon avatar={a.avatar} label={`${a.display_name} avatar`} />
                 <div className="min-w-0 flex-1 text-sm">
                   <div className="flex flex-wrap items-center gap-2">
@@ -136,7 +136,7 @@ export function TeamEditor({ pid, agents, locked, hideSuggestions }: { pid: stri
                   </div>
                   <div className="text-muted">{a.role}</div>
                   <div className="truncate text-xs text-muted">{modelLabel(modelOf(a))}</div>
-                  <div className="mt-1 text-xs text-muted">{a.tools.length} responsibilities · spent {money(a.estimated_spend_usd)}{a.spend_limit_usd !== null && ` of ${money(a.spend_limit_usd)}`}</div>
+                  <div className="mt-1 text-xs text-muted">{a.tools.length} permissions · spent {money(a.estimated_spend_usd)}{a.spend_limit_usd !== null && ` of ${money(a.spend_limit_usd)}`}</div>
                   <div className="mt-2 flex gap-2">
                     <Button onClick={() => setEditing(a)}>Edit</Button>
                     {!locked && <Button variant="ghost" onClick={() => remove.mutate(a.id)}>Remove</Button>}

@@ -77,7 +77,7 @@ export function SowEditor({ a, agents, gate, approveLabel = "Approve and start",
         {removed.length > 0 && <p className="mt-1 text-xs text-warn">Removed: {removed.map((t: any) => t.title).join(", ")}. Dependencies on removed tasks are dropped.</p>}
       </div>
       <fieldset className="space-y-1">
-        <legend className="font-medium">Authorizations for this run</legend>
+        <legend className="font-medium">Permissions for this work</legend>
         {consequential.map(([k, v]) => (
           <label key={k} className="flex items-center gap-2">
             <input type="checkbox" checked={tools.includes(k)} onChange={(e) => setTools(e.target.checked ? [...tools, k] : tools.filter((x) => x !== k))} />
@@ -195,7 +195,7 @@ export function ApprovalCard({ a, agents, compact }: { a: Approval; agents: Agen
       {a.kind === "tool_authorization" && (
         <div className="flex flex-wrap gap-2">
           <Button variant="primary" onClick={() => d({ decision: "approve" })}>Allow once</Button>
-          <Button onClick={() => d({ decision: "approve", for_whole_run: true })}>Allow for this run</Button>
+          <Button onClick={() => d({ decision: "approve", for_whole_run: true })}>Allow until this round of work ends</Button>
           <Button variant="danger" onClick={() => d({ decision: "reject", comment: text })}>Deny</Button>
         </div>
       )}
@@ -221,7 +221,7 @@ export function ApprovalCard({ a, agents, compact }: { a: Approval; agents: Agen
         <div className="flex flex-wrap gap-2">
           <Button variant="primary" onClick={() => d({ decision: "approve", option: "retry" })}>Retry task</Button>
           <Button onClick={() => d({ decision: "approve", option: "skip" })}>Skip task</Button>
-          <Button variant="danger" onClick={() => d({ decision: "reject", option: "cancel" })}>Cancel run</Button>
+          <Button variant="danger" onClick={() => d({ decision: "reject", option: "cancel" })}>Stop the work</Button>
         </div>
       )}
       {a.kind === "requirement_change" && (
@@ -286,7 +286,7 @@ export function ApprovalCard({ a, agents, compact }: { a: Approval; agents: Agen
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" onClick={() => d({ decision: "approve", option: "rework" })}>Rework them</Button>
             <Button onClick={() => d({ decision: "approve", option: "confirm" })}>I've checked — they're current</Button>
-            <Button variant="danger" onClick={() => d({ decision: "reject", option: "cancel" })}>Cancel run</Button>
+            <Button variant="danger" onClick={() => d({ decision: "reject", option: "cancel" })}>Stop the work</Button>
           </div>
         </div>
       )}

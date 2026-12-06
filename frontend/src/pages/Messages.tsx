@@ -12,7 +12,7 @@ const EXPLICIT = [
   { id: "requirement_change", label: "Requirement change" },
   { id: "scope_change", label: "Scope change" },
   { id: "task_feedback", label: "Feedback on a task" },
-  { id: "cancel", label: "Cancel the run" },
+  { id: "cancel", label: "Stop the work" },
 ];
 
 /** Project-scoped workplace messaging. One record per message and per decision: decision cards
@@ -143,7 +143,7 @@ function Suggestion({ pid, s, original, onConfirm, busy }: { pid: string; s: { i
       <div className="mt-1.5 flex flex-wrap gap-2">
         {s.intent === "approval" ? <Link to={`/p/${pid}`} className="text-accent underline">Open the pending decisions</Link> : (
           <Button disabled={busy || !original} onClick={() => { onConfirm(s.intent, original); setDone("sent"); }}>
-            {s.intent === "requirement_change" ? "Record as a change request" : s.intent === "scope_change" ? "Send as a scope change" : "Cancel the run"}
+            {s.intent === "requirement_change" ? "Record as a change request" : s.intent === "scope_change" ? "Send as a scope change" : "Stop the work"}
           </Button>
         )}
         <Button variant="ghost" onClick={() => setDone("dismissed")}>No, it was just a message</Button>

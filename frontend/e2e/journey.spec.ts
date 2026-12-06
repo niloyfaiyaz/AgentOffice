@@ -39,9 +39,9 @@ test("MOCKED-PROVIDER first-time user: idea → clarify → brief → team → a
   await expect(page.getByRole("heading", { name: "My projects" })).toBeVisible();
   await expect(page.getByText("Synthetic fixture")).toHaveCount(0);
   await page.getByRole("link", { name: "+ New project" }).first().click();
-  await expect(page.getByRole("heading", { name: "What would you like your team to work on?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Turn an idea into a project, with your own AI team." })).toBeVisible();
   await page.getByLabel("Describe your project").fill(IDEA);
-  await page.getByRole("button", { name: "Start project" }).click();
+  await page.getByRole("button", { name: "Plan my project" }).click();
   await expect(page).toHaveURL(/\/new\/[0-9a-f-]{36}$/, { timeout: 20_000 });
   const pid = page.url().split("/").pop()!;
 
@@ -175,3 +175,43 @@ test("old URLs redirect into the project workspace", async ({ page }) => {
   await page.goto("/team");
   await expect(page).toHaveURL(/\/settings\/agents$/);
 });
+
+for (const vp of [{ name: "desktop", width: 1280, height: 800 }, { name: "phone", width: 390, height: 844 }]) {
+  test(`new-project screen explains the journey (${vp.name})`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await page.goto("/new");
+    await expect(page.getByRole("heading", { name: "Turn an idea into a project, with your own AI team." })).toBeVisible();
+    const steps = page.getByRole("list", { name: "How it works" }).getByRole("listitem");
+    await expect(steps).toHaveCount(3);
+    await expect(steps.nth(0)).toContainText("Describe your idea");
+    await expect(steps.nth(1)).toContainText("Review your team and plan");
+    await expect(steps.nth(2)).toContainText("Manage the work");
+    await expect(page.getByText(/No work starts until you approve the team and plan/)).toBeVisible();
+    await expect(page.getByText(/billed by your provider/)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Plan my project" })).toBeDisabled();
+    // Attachments and templates still work.
+    await page.getByLabel("Attach files").setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("Must work offline.") });
+    await expect(page.getByRole("list", { name: "Attached files" })).toContainText("notes.txt");
+    await page.getByRole("button", { name: "Product Requirements" }).click();
+    await expect(page.getByRole("button", { name: "Product Requirements" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByLabel("Describe your project")).not.toHaveValue("");
+    await expect(page.getByRole("button", { name: "Plan my project" })).toBeEnabled();
+    // "See how it works" opens real screenshots of the application.
+    await page.getByRole("button", { name: "See how it works" }).click();
+    const imgs = page.locator("details[open] figure img");
+    await expect(imgs).toHaveCount(4);
+    for (let i = 0; i < 4; i++) {
+      await imgs.nth(i).scrollIntoViewIfNeeded();
+      await expect.poll(() => imgs.nth(i).evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBeTruthy();
+    }
+    await expect(page.getByText(/scripted test provider/).last()).toBeVisible();
+    for (const url of ["/new", "/", "/inbox", "/settings"]) {
+      await page.goto(url);
+      await page.waitForLoadState("networkidle");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), url).toBeLessThanOrEqual(0);
+    }
+    expect(errors).toEqual([]);
+  });
+}
