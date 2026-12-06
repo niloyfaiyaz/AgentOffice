@@ -6,11 +6,14 @@ import { fileURLToPath } from "node:url";
 // Records the product walkthrough from AUTHENTIC application states: a real project driven through
 // the real UI, API, worker and database on the isolated test server. Model calls are answered by the
 // SCRIPTED test provider (deterministic, not AI) and the screens say so.
-// Run with:  CAPTURE=1 npx playwright test e2e/capture.spec.ts
+// Run with:  CAPTURE=1 npx playwright test e2e/capture.spec.ts   (CAPTURE_PUBLIC=1 also refreshes the
+// in-app "How it works" images, which normally come from the real-AI walkthrough)
 // Without CAPTURE=1 the same journey runs as a check and no files are written.
 const CAPTURE = process.env.CAPTURE === "1";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const DOCS = path.resolve(HERE, "../../docs/images/walkthrough");
+// Scripted screenshots go to their own folder so they never mix with the real-AI walkthrough
+// (docs/images/walkthrough, recorded by e2e/acceptance/real-walkthrough.mjs).
+const DOCS = path.resolve(HERE, "../../docs/images/walkthrough-scripted");
 const PUBLIC = path.resolve(HERE, "../public/how-it-works");
 const IDEA = "Build a simple trip planning web app where friends can suggest activities, vote on them, and generate a shared itinerary.";
 
@@ -21,7 +24,7 @@ async function shot(page: Page, name: string, opts: { fullPage?: boolean; public
   await page.waitForTimeout(400);
   fs.mkdirSync(DOCS, { recursive: true });
   await page.screenshot({ path: path.join(DOCS, `${name}.png`), fullPage: !!opts.fullPage });
-  if (opts.public) {
+  if (opts.public && process.env.CAPTURE_PUBLIC === "1") {
     fs.mkdirSync(PUBLIC, { recursive: true });
     await page.screenshot({ path: path.join(PUBLIC, `${opts.public}.png`) });
   }

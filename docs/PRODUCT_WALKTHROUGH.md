@@ -1,31 +1,33 @@
 # AgentOffice product walkthrough
 
-*A 10-step tour of one project, from an idea to reviewed deliverables.*
+*A 10-step tour of one real project, from an idea to reviewed deliverables.*
 
-> **About these screenshots.**
-> - **What they show:** real application screens, recorded automatically by Playwright while a real
->   project went through the real UI, server, worker and database.
-> - **Who answered:** to make the recording free and repeatable, AgentOffice's **scripted test
->   provider** answered instead of an AI model. It is deterministic, not AI, and the screens say so
->   ("test provider — not AI").
-> - **With your own API key,** the same screens show your AI team's actual questions, plans and
->   documents.
-> - **Real-model evidence** is kept separate, in [§ Real-model evidence](#real-model-evidence).
+> **About these screenshots.** They come from a **real project run with real AI models** on
+> 2026-12-05:
+> - **Models:** OpenAI GPT-5.4 for the project manager and GPT-5.4 mini for the specialists.
+> - **How it was recorded:** Playwright drove the application in a browser and saved what was on
+>   screen. Nothing was edited or staged.
+> - **Cost:** estimated **$0.19** in total. The project budget was $0.55, set before the first AI call.
+> - **Evidence:** [walkthrough-evidence/real-walkthrough.json](walkthrough-evidence/real-walkthrough.json)
+>   holds the step log, the tasks and usage by model.
+> - **One exception:** step 9 uses a clearly labelled example from the scripted test provider,
+>   because no agent needed to ask a question in this run.
 >
-> To reproduce the recording: `cd frontend && CAPTURE=1 npx playwright test e2e/capture.spec.ts`
+> To record it again: `node frontend/e2e/acceptance/real-walkthrough.mjs` (uses your API key, with a
+> budget). A free, deterministic version is `cd frontend && CAPTURE=1 npx playwright test e2e/capture.spec.ts`,
+> which writes to `images/walkthrough-scripted/`.
 
-![The whole walkthrough as a short animation](images/walkthrough/walkthrough.gif)
+![The walkthrough as a short slideshow](images/walkthrough/walkthrough.gif)
 
 ---
 
 ## 1. Describe your project
 
-Start with a sentence or two about what you want to build. There are no forms to fill in, and you
-don't choose agents or AI models first. You can attach files (notes, a brief, data) or start from an
-example.
+Start with a sentence or two about what you want to build. There are no forms, and you don't choose
+agents or AI models first. You can attach files (notes, a brief, data) or start from an example.
 
 The page explains what happens next:
-1. A project manager will ask a few questions.
+1. A project manager asks a few questions.
 2. You review the proposed team and plan.
 3. **No work starts until you approve.**
 
@@ -35,58 +37,76 @@ AI calls use your own API key and are billed by your provider.
 
 ## 2. Answer a few clarifying questions
 
-Your AI **project manager** (Pat) reads the idea and asks only the questions whose answers change the
-project, such as who it is for and what you need delivered. You can:
-- click an answer;
-- type your own;
-- say **"I don't know"**, in which case the PM makes a reasonable assumption and labels it for you to
-  check.
+Your AI **project manager**, Pat, read the idea and asked three questions, each with a reason:
+- *"Do you want user accounts/sign-in, or should anyone with a shared trip link participate?"* This
+  decides permissions, privacy and scope.
+- How should the itinerary be generated?
+- Do activities need dates and times?
+
+You can click an answer, type your own, or say **"I don't know"**; the PM then makes a reasonable
+assumption and labels it for you to check. While you answer, the brief on the right is already
+filling in.
 
 ![The project manager's clarifying questions](images/walkthrough/02-clarify.png)
 
 ## 3. Review the generated brief
 
-On the right, AgentOffice fills in a structured **project brief**:
+After the answers, Pat updated the **project brief**:
 - objective and audience;
-- scope;
-- deliverables and requirements;
-- constraints, assumptions and success criteria.
+- 6 requirements and 2 deliverables;
+- 7 items in scope and 7 out of scope (for example "Native mobile apps", "Booking or purchasing travel");
+- 4 assumptions for you to review;
+- success criteria.
+
+Pat also asked one last question about who can edit the itinerary. You can confirm without answering
+it; open questions stay visible.
 
 Every line is labelled so you can see where it came from:
 
 | Label | Meaning |
 |---|---|
-| **From you** | Taken from what you wrote |
+| **From you** | Taken from what you said |
 | **AI proposal** | Suggested by the PM; adopted only when you confirm |
 | **Edited by you** | Your own change; the AI never overwrites it |
 
-Edit anything, then **Confirm brief**. Each line becomes a numbered requirement (R-001, R-002…) that
-the team must follow and that later changes are tracked against.
+Confirming turns each line into a numbered requirement (R-001…R-029 here). The team must follow
+them, and later changes are tracked against them.
 
 ![The editable project brief](images/walkthrough/03-brief.png)
 
 ## 4. Review the recommended team and models
 
-AgentOffice proposes the **smallest team** that covers the brief. Each agent card shows:
-- what the agent is responsible for;
-- why it's needed;
-- which AI model it would use, and its cost tier;
-- what it's allowed to do, such as "Run code in the sandbox" or "Ask the client questions".
+Pat recommended the **smallest team** that covers the brief:
+- **Bea** (business analyst): requirements and acceptance criteria;
+- **Dev** (developer): the web app and its tests;
+- **Quinn** (QA reviewer): independent review.
 
-Untick anyone you don't need, then **Accept team**. Afterwards you can change any agent's model,
-instructions, permissions or spending limit.
+Each card shows:
+- the agent's responsibility and why it's needed;
+- the AI model (GPT-5.4 for the PM, the cheaper GPT-5.4 mini for specialists);
+- the typical cost of a task on that model, from this installation's history;
+- what the agent is allowed to do.
+
+Untick anyone you don't need. After accepting, you can change any agent's model, instructions,
+permissions or spending limit.
 
 ![Recommended team](images/walkthrough/04-team.png)
 
 ## 5. Approve the work plan
 
-The project manager drafts a **work plan**: tasks, who does what, dependencies, deliverables,
-acceptance criteria, risks and any permissions it needs. You review it on **one screen** together
-with the requirements, the team and a **project budget** that is checked before every AI call.
+Pat drafted a **work plan**:
+1. Bea prepares the editable brief.
+2. Dev builds the MVP after Bea finishes.
+3. Quinn reviews.
+
+It is shown on **one screen** together with:
+- the requirements;
+- the team and models;
+- the project budget, checked before every AI call;
+- an **estimated cost of about $0.09**, based on past tasks.
 
 You can reassign or remove tasks, ask for a revision, or reject. Nothing runs until you click
-**Approve & Start Project**. The button stays disabled, with the reason shown, if an agent's AI
-provider isn't connected.
+**Approve & Start Project**.
 
 ![Integrated review and approval](images/walkthrough/05-review.png)
 
@@ -97,9 +117,7 @@ After approval you land in the project's **office**:
 - **The pixel-art office:** each character's position and label come from what actually happened in
   the project. Nothing is animated for show.
 
-In this example:
-- **Archie** (software architect) is at the client desk with ✋ **needs you**: he has a question.
-- **Dev** (developer) shows **waiting: Archie**: his task depends on Archie's.
+Here **Bea** is *working*, and **Dev** shows *waiting: Bea*, because his task depends on hers.
 
 ![Project overview](images/walkthrough/06-overview.png)
 
@@ -107,13 +125,14 @@ In this example:
 
 ## 7. Inspect an agent's work
 
-Click any agent, in the office or in the list beside it, to open their panel. It shows:
-- what they're doing now, in plain language;
-- what they're waiting for and why;
-- their dependencies and latest output;
-- recent actions;
-- AI model and estimated cost so far;
-- a button to **message them directly**.
+Click any agent to open their panel. Dev's panel shows:
+- he is **waiting for Bea to finish "Prepare the editable project brief"** before starting "Build
+  the trip planning web application MVP";
+- what that task involves;
+- his dependency, still *Running*;
+- that nothing has been delivered yet;
+- his AI model and cost so far;
+- a **Message Dev** button.
 
 The private reasoning of the AI model is not shown. You see recorded actions, hand-offs and results.
 
@@ -121,42 +140,57 @@ The private reasoning of the AI model is not shown. You see recorded actions, ha
 
 ## 8. Talk to the team through project messages
 
-**Messages** works like a workplace chat:
-- **Project team thread:** your project manager is the default contact.
-- **One thread per specialist.**
+**Messages** works like a workplace chat: a project-team thread with your PM, plus one thread per
+specialist.
 
-Messages are part of the project record. If a message sounds like it **changes the requirements or
-the scope**, AgentOffice doesn't act on it silently. It asks whether to record it as a formal change
-request, which then shows you exactly which work is affected and what the rework would cost.
+Asked what the team was working on, Pat answered from the project's actual status. Then we wrote
+*"Actually, it should target families planning holidays instead of friends."* Pat recognised this
+as a **requirement change**, and AgentOffice offered **"Record as a change request"** instead of
+silently changing anything. Recording it would show exactly which work is affected and what the
+rework would cost, for you to confirm.
 
 ![Project messages with a suggested change request](images/walkthrough/08-messages.png)
 
 ## 9. Resolve a question or blocker
 
-Archie's question appears in his thread and as a decision card. Answer by clicking an option or by
-just typing a reply. The answer is recorded, Archie continues, and Dev can start once Archie's work
-is done. Your **Inbox** collects open questions and decisions from every project.
+When an agent needs a decision mid-project, it stops and waits for you:
+- its question appears in its thread and in your **Inbox**;
+- you answer by clicking an option or simply typing a reply;
+- the task then continues with your answer.
 
-![Answering an agent's question](images/walkthrough/09-question.png)
+In this real run no agent needed to ask: the open questions were settled during discovery (step 2),
+and the only decision left for us was final acceptance (step 10). The screenshot below is
+therefore an **example from the scripted test provider (not AI)**, showing the same screen when the
+architect asks which customer segment to prioritise.
+
+![Example: answering an agent's question (scripted test provider, not AI)](images/walkthrough/09-question-scripted.png)
 
 ## 10. Review deliverables and QA findings
 
-The **QA reviewer** (Quinn) checks every deliverable against the acceptance criteria.
+The team delivered:
+- the brief;
+- a working Flask app (`src/app.py`, `templates/index.html`);
+- tests (`tests/test_app.py`) and `requirements.txt`;
+- a QA report and a delivery summary.
 
-In this run, Quinn found a major gap ("does not list open questions"). Archie revised the document,
-and Quinn's re-review marked the finding **resolved**, without restarting the project.
+**Quinn, the QA reviewer, found a real problem** (F-001, major). The brief described a separate
+"select activities" step, but the code only supports ordering.
 
-Each deliverable is versioned and shows:
-- which requirements it implements;
-- which inputs it was derived from.
+Bea revised the brief, and Quinn's re-review marked the finding **resolved**. The project did not
+restart.
+
+Each deliverable is versioned and shows which requirements it implements and which inputs it came
+from.
 
 ![Deliverables with QA findings](images/walkthrough/10-deliverables.png)
 
-When the work is done, the **delivery summary** collects:
-- the objective and the deliverables;
-- requirement coverage and QA results;
-- assumptions and total estimated cost;
-- actions to **accept**, **request a revision** or **export everything as a ZIP**.
+The **delivery summary** collects everything in one place:
+- the objective and 7 deliverables;
+- **requirement coverage:** 15 of 22 requirement items are linked to completed work, and the rest
+  are listed. Links show which work cites a requirement; they are not proof it is met.
+- QA results and assumptions;
+- total estimated cost (**$0.19**);
+- **accept**, **request a revision** and **export everything as a ZIP**.
 
 ![Delivery summary](images/walkthrough/11-handover.png)
 
@@ -174,14 +208,14 @@ no sideways scrolling.
 
 ## Real-model evidence
 
-The walkthrough above uses the scripted test provider. Separately, AgentOffice has been run with
-**real OpenAI models** (gpt-5.4 and gpt-5.4-mini) through the same application. All evidence is
-committed:
+Besides this walkthrough ($0.19), AgentOffice has been run with **real OpenAI models** (gpt-5.4 and
+gpt-5.4-mini) in these tests. All evidence is committed:
 
 | Test | What it showed | Est. cost |
 |---|---|---|
 | [End-to-end acceptance](AGENTOFFICE_E2E_ACCEPTANCE_REPORT.md) (Nov 20) | A full client journey including a mid-project requirement change. Targeted rework cost about 14–20% of a run, versus 100% for a restart. 5 defects found and fixed | $0.46 |
 | [Change management and single vs multi-agent](CHANGE_MANAGEMENT_VALIDATION.md) (Nov 21) | On one task the team scored 29/35 on a blind rubric versus 19/35 for a single agent, at about 3.6× the cost and 2.7× the time | $0.65 |
+| This walkthrough (Dec 5) | Discovery, team, plan, execution, QA rework and delivery, recorded from the UI | $0.19 |
 | [Redesigned-journey smoke test](UX_JOURNEY_REDESIGN.md#7-test-results-2026-11-25) (Nov 25) | The real PM asked 3 relevant questions, made labelled assumptions and recommended 4 agents. It classified "target families instead" as a requirement change (suggested, not applied) and drafted a plan | $0.06 |
 
 These are small samples (one task each). They show the system works with real models; they do not

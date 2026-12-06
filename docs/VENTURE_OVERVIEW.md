@@ -40,7 +40,8 @@ AgentOffice turns that into a managed project:
 
 Users bring their own Anthropic or OpenAI API key (BYOK). Data stays on their machine.
 
-See it: [product walkthrough](PRODUCT_WALKTHROUGH.md) (10 steps, real screens).
+See it: [product walkthrough](PRODUCT_WALKTHROUGH.md), 10 steps recorded from a real project run with
+OpenAI models for about $0.19.
 
 ## 3. Who it is for (customer segments *under validation*)
 
@@ -90,7 +91,7 @@ including Relevance AI, CrewAI, Taskade and various "agent office" visualization
   - 7 browser end-to-end tests, including a full first-time-user journey.
 
   These use a scripted (non-AI) test provider.
-- **Real-model runs with OpenAI** (total ≈ $1.34 across all runs):
+- **Real-model runs with OpenAI** (total ≈ $1.53 across all runs, including the $0.19 recorded walkthrough):
   - A full acceptance journey with a mid-project change. Targeted rework cost about 14–20% of
     redoing the run.
   - A single-agent vs team comparison on one task. The team scored **29/35 vs 19/35** on a blind

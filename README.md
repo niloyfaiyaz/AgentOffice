@@ -40,16 +40,15 @@ The result is inconsistent work, difficult review and expensive rework.
 
 ## What it looks like
 
-<img src="docs/images/walkthrough/walkthrough.gif" width="860" alt="Animated walkthrough: describe an idea, answer the project manager, review the brief and team, approve the plan, enter the office, inspect an agent, answer its question, review deliverables" />
+<img src="docs/images/walkthrough/walkthrough.gif" width="860" alt="Slideshow of a real project: describe an idea, answer the project manager's questions, review the brief and team, approve the plan, enter the office, inspect an agent, message the PM, review deliverables with a QA finding, delivery summary" />
 
-<sub>Recorded from the real application by an automated test. Model replies in this recording come
-from AgentOffice's scripted test provider (deterministic, **not AI**), so the walkthrough is free and
-reproducible. With your own API key the same screens show real AI work. Real-model results are
-reported separately [below](#evidence-so-far).</sub>
+<sub>A **real project run with OpenAI models** (GPT-5.4 project manager, GPT-5.4 mini specialists),
+recorded from the application by Playwright on 2026-12-05 for an estimated **$0.19**. Nothing was
+staged; details are in the [walkthrough](docs/PRODUCT_WALKTHROUGH.md).</sub>
 
 <p>
-<img src="docs/images/walkthrough/06-office.png" width="49%" alt="The pixel-art office: Archie waits at the client desk with a question; Dev is labelled 'waiting: Archie'" />
-<img src="docs/images/walkthrough/07-agent.png" width="49%" alt="An agent's panel: what Dev is doing now, what he is waiting for, latest output, model and a Message button" />
+<img src="docs/images/walkthrough/06-office.png" width="49%" alt="The pixel-art office: Bea is working; Dev is labelled 'waiting: Bea'" />
+<img src="docs/images/walkthrough/07-agent.png" width="49%" alt="Dev's panel: waiting for Bea to finish the project brief before building the MVP, with a Message Dev button" />
 </p>
 
 ## How it works
@@ -122,6 +121,9 @@ record committed under [`docs/`](docs):
 
   On this task the team produced better, more testable documents for about 3.6× the cost.
   AgentOffice lets you choose that trade-off.
+- **[Recorded walkthrough](docs/PRODUCT_WALKTHROUGH.md).** A full project from idea to delivery: 3
+  clarifying questions, a 4-agent team, a Flask MVP with tests, and a real QA finding (the brief
+  over-described the app) fixed through targeted rework. Est. $0.19.
 - **[Redesigned journey smoke test](docs/UX_JOURNEY_REDESIGN.md#7-test-results-2026-11-25).** The
   real PM asked 3 relevant questions, recorded labelled assumptions, and recommended a 4-agent
   team. It treated "target families instead" as a requirement change to confirm rather than apply.

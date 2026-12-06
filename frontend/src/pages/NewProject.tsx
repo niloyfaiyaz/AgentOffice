@@ -117,9 +117,8 @@ export function NewProjectPage() {
               <figcaption><span className="font-medium">{h.title}.</span> <span className="text-muted">{h.text}</span></figcaption>
             </figure>
           ))}
-          <p className="text-xs text-muted">Screenshots are from a recorded test project run with AgentOffice's scripted test provider
-            (deterministic, not AI), so you can see real application screens without any cost. With your own key, the same
-            screens show your AI team's actual work. <a className="text-accent underline" target="_blank" rel="noreferrer"
+          <p className="text-xs text-muted">Screenshots are from a real example project run with OpenAI models and recorded from
+            the application (December 2026, about $0.19 in AI usage). Your own projects use your API key and budget. <a className="text-accent underline" target="_blank" rel="noreferrer"
             href="https://github.com/niloyfaiyaz/AgentOffice/blob/main/docs/PRODUCT_WALKTHROUGH.md">Full walkthrough</a></p>
         </div>
       </details>

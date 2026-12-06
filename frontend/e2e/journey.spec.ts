@@ -206,7 +206,7 @@ for (const vp of [{ name: "desktop", width: 1280, height: 800 }, { name: "phone"
       await imgs.nth(i).scrollIntoViewIfNeeded();
       await expect.poll(() => imgs.nth(i).evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBeTruthy();
     }
-    await expect(page.getByText(/scripted test provider/).last()).toBeVisible();
+    await expect(page.getByText(/real example project run with OpenAI models/)).toBeVisible();
     for (const url of ["/new", "/", "/inbox", "/settings"]) {
       await page.goto(url);
       await page.waitForLoadState("networkidle");
